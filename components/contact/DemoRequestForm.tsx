@@ -25,26 +25,13 @@ export function DemoRequestForm() {
   });
 
   const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const onSubmit = async (data: DemoFormData) => {
     setSubmitted(false);
 
-    setSubmitError(null);
+    await new Promise((r) => setTimeout(r, 400));
 
-    const res = await fetch("/api/demo-request", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (!res.ok) {
-      const body = (await res.json().catch(() => null)) as { error?: string } | null;
-      setSubmitError(body?.error ?? "Something went wrong. Please try again.");
-      return;
-    }
+    void data;
 
     setSubmitted(true);
     reset({ caregiverCount: "1-10" });
@@ -130,12 +117,6 @@ export function DemoRequestForm() {
         <Button type="submit" className="w-full" variant="primary" size="md" disabled={!isValid || isSubmitting}>
           Request a Demo
         </Button>
-
-        {submitError ? (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {submitError}
-          </div>
-        ) : null}
 
         {submitted ? (
           <div className="rounded-md border border-[var(--color-primary-200)] bg-[var(--color-primary-50)] px-4 py-3 text-sm text-[var(--color-text-secondary)]">

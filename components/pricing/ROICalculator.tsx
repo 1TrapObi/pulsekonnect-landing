@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { type Resolver, useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/shared/Button";
@@ -30,7 +30,7 @@ export function ROICalculator() {
     handleSubmit,
     formState: { errors, isSubmitting, isValid },
   } = useForm<RoiFormData>({
-    resolver: zodResolver(roiSchema),
+    resolver: zodResolver(roiSchema) as unknown as Resolver<RoiFormData>,
     mode: "onChange",
     defaultValues: {
       currentLeads: 3,
